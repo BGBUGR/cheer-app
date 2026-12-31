@@ -264,3 +264,11 @@ details.v{border-top:2px solid var(--line)}details.v summary{font-size:16px}deta
 .gin .party{animation:come .4s ease-out .5s backwards}.gin .ribbon{animation:come .4s ease-out 1.6s backwards}.gst{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;animation:come .4s ease-out 1.9s backwards}.gst span{background:#FFF8E8;border:2px solid var(--gold);border-radius:14px;padding:2px 12px}.gin .btn{max-width:300px;animation:come .4s ease-out 2.2s backwards}
 @media(min-width:620px) and (min-height:760px){.gt{font-size:40px}.gbaby{width:230px}.gin .hero{width:300px;height:290px}.gin .rays{min-height:290px}}
 @media(max-height:620px){.gbaby{width:104px}}
+
+/* 브랜드 첫 화면과 로그인. 로고 양옆이 잘리지 않게 앱 너비에 맞추고, 아래는 이어 붙인 풀밭으로 채움 */
+#app{padding-bottom:env(safe-area-inset-bottom)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#gate.splash{--w:min(100vw,760px,max(400px,66vh));background:#8DB52E url(../img/brand/splash.webp) 50% 0/max(var(--w),min(calc(var(--w)*1.18),80vh)) auto no-repeat;align-content:end;padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px))}
+#gate.splash>.card{padding:18px 16px 10px}.gbtns{display:grid;gap:10px;width:100%;max-width:340px;animation:come .35s ease-out backwards}.gbtns .btn{min-height:54px;font-size:20px}
+.gwait{background:#FFF8E8e6;border:2px solid var(--gold);border-radius:18px;padding:5px 18px;margin-bottom:26px!important}
+.glinks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}#gMsg:empty{display:none}.splash .gback{background:#FFF8E8e6;border:2px solid var(--gold);border-radius:50%;padding-bottom:4px}

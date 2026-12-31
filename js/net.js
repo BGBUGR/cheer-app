@@ -27,7 +27,7 @@ const Net = (() => {
     mfa: {
       async need() { const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); return data?.nextLevel === 'aal2' && data.currentLevel !== 'aal2'; },
       async list() { const { data } = await sb.auth.mfa.listFactors(); return data?.totp || []; },
-      async enroll() { const { data: l } = await sb.auth.mfa.listFactors(); for (const f of l?.all || []) if (f.status !== 'verified') await sb.auth.mfa.unenroll({ factorId: f.id }); const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: '담비의 왕국 관리자' }); if (error) throw Error('지금은 등록할 수 없어요'); return { id: data.id, qr: data.totp.qr_code, secret: data.totp.secret }; },
+      async enroll() { const { data: l } = await sb.auth.mfa.listFactors(); for (const f of l?.all || []) if (f.status !== 'verified') await sb.auth.mfa.unenroll({ factorId: f.id }); const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: '담비 키우기 관리자' }); if (error) throw Error('지금은 등록할 수 없어요'); return { id: data.id, qr: data.totp.qr_code, secret: data.totp.secret }; },
       async verify(factorId, code) { const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code: code.replace(/\D/g, '') }); if (error) throw Error('인증 번호가 맞지 않아요'); }
     },
     /* 비공개 사진: 로그인한 권한으로만 받아서 기기 안의 임시 주소로 보여 줌 */
