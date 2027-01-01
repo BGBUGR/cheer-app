@@ -289,3 +289,6 @@ details.v{border-top:2px solid var(--line)}details.v summary{font-size:16px}deta
 
 /* 화면 맨 위 줄을 배경색으로 이어 채우는 띠. 색은 js/edge.js가 화면마다 바꿈 */
 body{background-color:#2996FB}#edge{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background-color:#2996FB;pointer-events:none}#edge[hidden]{display:none}
+
+/* 성장 단계: 도달하면 컬러, 아직이면 회색 */
+.stg .sp1{display:block;position:relative}.stg .sp1 img{display:block}.stg .sp1 svg{position:absolute;right:6px;top:6px;width:26px;height:28px;padding:3px;background:#FFF8E8e6;border-radius:8px}.stg .off img{filter:grayscale(1);opacity:.62}.stg button:disabled{opacity:1}.stg .off{color:var(--soft)}
