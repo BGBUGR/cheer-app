@@ -105,15 +105,15 @@ let warmed = null; const warm = () => { if (warmed === st()) return; warmed = st
 const MOOD_MS = 60000; let mood = null, until = 0, bag = [], lastPoke = '', moodT, sayT;
 const moods = () => ['read', 'page', 'jump', 'greet', 'sleep', ...(calm() ? [] : ['walk']), ...(st() === 'baby' ? ['desk'] : [])];
 const nextMood = () => { const ok = moods(); bag = bag.filter(a => ok.includes(a)); if (!bag.length) bag = mix(ok); const i = bag.findIndex(a => a !== mood && !(STUDY.includes(a) && STUDY.includes(mood))); mood = bag.splice(Math.max(0, i), 1)[0]; until = Date.now() + MOOD_MS; };
-/* 왕궁에서 공부할 때는 책상 옆에 섬 */
-const base = () => { const [x, y] = spot('home'); return [x - (view === 'castle' && STUDY.includes(mood) ? 17 : 0), y]; };
+/* 어떤 행동을 하든 왕궁에서는 카펫 가운데에 섬 */
+const base = () => spot('home');
 const talk = t => { clearTimeout(sayT); say(t, whereIs()); sayT = setTimeout(() => say(''), 3000); };
 const trip = (to, y, fast, done) => { const [x] = whereIs(), ms = Math.max(200, Math.abs(to - x) * (fast ? 30 : 85)); put(touch(act1(fast ? 'run' : 'walk')), to < x); place([to, y], ms); walkT = setTimeout(() => { if ($('dam') && !moving) done(); }, ms); };
 /* 지금 행동(mood)을 하거나 이어서 함 */
 const act2 = msg => {
   clearTimeout(idleT); clearTimeout(walkT); if (!$('dam') || moving) return; if (msg) talk(msg);
   if (STUDY.includes(mood)) { put(touch(act1(mood))); const mutter = () => { talk(pickOne(MUMBLE)); idleT = setTimeout(mutter, 14000); }; msg ? idleT = setTimeout(mutter, 7000) : mutter(); }
-  else if (mood === 'walk') { const [x, y] = spot('home'), w = view === 'castle' ? 17 : 9, stroll = d => trip(x + w * d, y, false, () => { put(touch(act1('idle'))); idleT = setTimeout(() => stroll(-d), 1800); }); stroll(Math.random() < .5 ? -1 : 1); }
+  else if (mood === 'walk') { const [x, y] = spot('home'), w = view === 'castle' ? 8 : 9, stroll = d => trip(x + w * d, y, false, () => { put(touch(act1('idle'))); idleT = setTimeout(() => stroll(-d), 1800); }); stroll(Math.random() < .5 ? -1 : 1); }
   else if (mood === 'sleep') put(touch(act1('sleep')));
   else { const show = () => { put(touch(act1(mood === 'jump' ? 'jump' : pickOne(['cheer', 'wave'])))); idleT = setTimeout(() => { put(touch(act1('idle'))); idleT = setTimeout(show, 2600); }, mood === 'jump' ? 3200 : 2200); }; show(); }
 };
