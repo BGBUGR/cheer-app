@@ -301,3 +301,6 @@ body{background-color:#2996FB}#edge{position:fixed;top:0;left:0;right:0;height:4
 /* 친구 진도 */
 .fbtn{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;min-height:46px}.fbtn>span{flex:1;min-width:0}.fbtn .nx{width:12px;height:18px;object-fit:contain;flex:none}
 .fpop{width:auto;justify-content:center}.fpop .av{width:76px;height:76px}.fpop .fdc{width:98px;height:98px}.fbars{width:100%;display:grid;gap:9px;text-align:left;padding:0}.fbars p{text-align:center}
+
+/* 나눔 채팅: 말풍선 사이와 안쪽 여백을 좁힘 */
+#chat{gap:6px;padding:9px 10px 12px}.msg{gap:0 8px}.say{min-height:42px;padding:8px 16px 13px;line-height:1.42}.tm{margin-bottom:5px}.who{line-height:1.35;margin-bottom:1px}.rx,.acts,.cm{margin-top:3px}
