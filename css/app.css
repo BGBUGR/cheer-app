@@ -292,3 +292,12 @@ body{background-color:#2996FB}#edge{position:fixed;top:0;left:0;right:0;height:4
 
 /* 성장 단계: 도달하면 컬러, 아직이면 회색 */
 .stg .sp1{display:block;position:relative}.stg .sp1 img{display:block}.stg .sp1 svg{position:absolute;right:6px;top:6px;width:26px;height:28px;padding:3px;background:#FFF8E8e6;border-radius:8px}.stg .off img{filter:grayscale(1);opacity:.62}.stg button:disabled{opacity:1}.stg .off{color:var(--soft)}
+
+/* 길드 찾기와 길드 랭킹 */
+.gtabs{width:100%}.gtabs button{gap:4px;padding:0 3px;white-space:nowrap}.gb{width:92px}.granks li{min-height:58px}
+@media(max-width:350px){.gtabs button{font-size:13.5px}.gtabs img{width:19px;height:19px}}
+#gfound:empty{display:none}
+
+/* 친구 진도 */
+.fbtn{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;min-height:46px}.fbtn>span{flex:1;min-width:0}.fbtn .nx{width:12px;height:18px;object-fit:contain;flex:none}
+.fpop{width:auto;justify-content:center}.fpop .av{width:76px;height:76px}.fpop .fdc{width:98px;height:98px}.fbars{width:100%;display:grid;gap:9px;text-align:left;padding:0}.fbars p{text-align:center}
