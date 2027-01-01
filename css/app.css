@@ -286,3 +286,6 @@ details.v{border-top:2px solid var(--line)}details.v summary{font-size:16px}deta
 .cpop .party{gap:5px}#modal .cpop .party h2{font-size:clamp(24px,7.6vw,29px)}.cpop .party img{width:32px}.cpop .tstage{height:222px;grid-template-columns:1fr 1fr;gap:0}.cpop .ticon{width:min(160px,42vw);height:min(160px,42vw);justify-self:end}.cpop .hero{width:min(140px,37vw);height:min(136px,36vw);justify-self:center;align-self:center;margin-top:14px}
 .cpop .hero.seq{animation:leap .42s ease-out .75s}.cpop .seq .i{animation:shown .75s step-end}.cpop .seq .j{animation:shown .3s step-end .75s}.cpop .seq .c{animation:hidden 1.05s step-end,gjoy .7s ease-in-out 1.15s 3}
 .cexp{display:flex;align-items:center;gap:8px;font-size:24px;color:#7A4F17;animation:tcopy .45s .85s ease-out backwards}.cexp img{width:40px}.cpop .ok1{animation:tcopy .4s 1s ease-out backwards}
+
+/* 화면 맨 위 줄을 배경색으로 이어 채우는 띠. 색은 js/edge.js가 화면마다 바꿈 */
+body{background-color:#2996FB}#edge{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background-color:#2996FB;pointer-events:none}#edge[hidden]{display:none}
